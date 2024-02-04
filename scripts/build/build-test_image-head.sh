@@ -68,6 +68,7 @@ if [ "${TARGET}" = "amd64" -o "${TARGET}" = "i386" ]; then
 	sudo chroot ufs env ASSUME_ALWAYS_YES=yes pkg update
 	# Install packages needed by tests:
 	# coreutils: bin/date
+	# fsx: sys/fs/tmpfs/fsx_test
 	# gdb: local/kyua/utils/stacktrace_test
 	# gtar: sys/fs/tarfs
 	# jq: sys/net/if_bridge_test
@@ -84,6 +85,7 @@ if [ "${TARGET}" = "amd64" -o "${TARGET}" = "i386" ]; then
 	# tcptestsuite: network stack test suite
 	sudo chroot ufs pkg install -y	\
 		coreutils	\
+		fsx		\
 		gdb		\
 		gtar		\
 		jq		\
